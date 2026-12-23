@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+artifacts/saaya.db
+artifacts/.vault_secret.key
+.vscode/
+.DS_Store
+*.zip

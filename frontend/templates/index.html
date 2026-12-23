@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 8 Study Notes & Practice Portal</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Discreet Quick-Exit Study Cover Screen (Instant <50ms Offline Switch) -->
+  <div id="cover-screen">
+    <div class="cover-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:12px; margin-bottom:20px;">
+        <h2>📘 Class 8 NCERT Science & Mathematics Revision Notes</h2>
+        <button class="btn btn-secondary btn-sm" id="return-saaya-btn">Return to Portal</button>
+      </div>
+      <h3>Chapter 2: Linear Equations in One Variable</h3>
+      <p style="margin:10px 0;">A linear equation has variables with highest power 1. Always perform the same operation on both sides to maintain balance.</p>
+      <ul style="padding-left:20px; margin-bottom:20px;">
+        <li>Example 1: <code>2x - 3 = 7</code> → Add 3 to both sides → <code>2x = 10</code> → <code>x = 5</code>.</li>
+        <li>Example 2: <code>3(y + 2) = 18</code> → Divide by 3 → <code>y + 2 = 6</code> → <code>y = 4</code>.</li>
+      </ul>
+      <h3>Chapter 1: Crop Production & Photosynthesis</h3>
+      <p style="margin:10px 0;">Plants synthesize glucose from carbon dioxide and water in the presence of sunlight and chlorophyll, releasing oxygen into the atmosphere.</p>
+    </div>
+  </div>
+
+  <!-- Main SAAYA Application -->
+  <div id="saaya-shell">
+    <header class="navbar">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-icon">🕊️</div>
+          <div>
+            <h1>SAAYA Safe Space</h1>
+            <p>Privacy-First Emotional, Educational & Child Safety Support</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <span id="user-badge" style="font-size:0.84rem; font-weight:700; opacity:0.95;"></span>
+          <button class="pill-btn" id="toggle-guide-btn">📖 Guide</button>
+          <button class="pill-btn" id="logout-btn" style="display:none;">Log Out</button>
+          <button class="quick-exit-btn" id="quick-exit-btn" title="Press Esc twice or click to instantly switch to neutral study notes">⚡ Quick Exit (Study Cover)</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="banner banner-info" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>🔒 Privacy-First Support Companion — All private journal entries are encrypted with Fernet AES at rest. Emergency? Call <strong>Child Helpline 1098</strong> or <strong>112</strong>.</span>
+        <span style="font-size:0.8rem;">Tip: Double-tap <strong>Esc</strong> anytime for Quick Exit.</span>
+      </div>
+
+      <!-- How to Use Guide -->
+      <section class="card" id="guide-card">
+        <div class="card-head" style="margin-bottom:4px;">
+          <strong style="color:var(--primary-hover);">📖 How to Use SAAYA (4-Step Guide)</strong>
+          <button class="btn btn-secondary btn-sm" id="hide-guide-btn">Hide ✕</button>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-step"><strong>1. Private Login</strong>Sign in with your private account (or create one). Every user's encrypted journal is strictly isolated.</div>
+          <div class="guide-step"><strong>2. Voice/Text Check-In</strong>Share how you feel by typing or microphone. AI recommends calming steps, 5-min study lessons, or crisis helplines.</div>
+          <div class="guide-step"><strong>3. Encrypted Journal & Coping</strong>Write private notes (zero plaintext in SQLite) and practice the interactive Box Breathing & Grounding tools.</div>
+          <div class="guide-step"><strong>4. Study Hub & Silent Help</strong>Catch up on missed classes in 5-min bursts, or send a discreet Silent Help request to a school counselor.</div>
+        </div>
+      </section>
+
+      <!-- Auth Panel -->
+      <section id="auth-section" class="two-col">
+        <div class="card">
+          <h2 class="card-title">🔐 Sign In to Your Safe Space</h2>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">Use your private username and password (see README.md for student & counselor demo accounts).</p>
+          <form id="login-form">
+            <div class="field"><label>Username</label><input type="text" id="login-user" required /></div>
+            <div class="field"><label>Password</label><input type="password" id="login-pass" required /></div>
+            <div id="login-err" class="banner banner-danger" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">✨ Create a Private Student Account</h2>
+          <form id="reg-form">
+            <div class="field"><label>Nickname / Display Name</label><input type="text" id="reg-name" placeholder="e.g., Kiran" required /></div>
+            <div class="field"><label>Username (letters/numbers)</label><input type="text" id="reg-user" placeholder="e.g., kiran_08" required /></div>
+            <div class="field">
+              <label>Grade Level</label>
+              <select id="reg-grade">
+                <option value="Grades 5-7">Grades 5–7</option>
+                <option value="Grades 8-10" selected>Grades 8–10</option>
+                <option value="Grades 11-12">Grades 11–12</option>
+              </select>
+            </div>
+            <div class="field"><label>Password (min 6 chars)</label><input type="password" id="reg-pass" minlength="6" required /></div>
+            <div id="reg-err" class="banner banner-danger" style="display:none;"></div>
+            <button type="submit" class="btn btn-accent" style="width:100%;">Create Private Account</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated App Workspace -->
+      <section id="app-workspace" style="display:none;">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="checkin">💛 Emotional Check-In</button>
+          <button class="tab-btn" data-tab="journal">🔒 Encrypted Journal</button>
+          <button class="tab-btn" data-tab="coping">🌿 Coping Toolkit</button>
+          <button class="tab-btn" data-tab="study">📚 Study Recovery Hub</button>
+          <button class="tab-btn" data-tab="help">🆘 Silent Help & Helplines</button>
+          <button class="tab-btn" data-tab="counselor" id="counselor-tab-btn" style="display:none;">🩺 Counselor Queue</button>
+        </div>
+
+        <!-- TAB 1: Emotional Check-In -->
+        <div id="tab-checkin" class="tab-panel active">
+          <div class="two-col">
+            <div class="card">
+              <h2 class="card-title">How are you feeling right now?</h2>
+              <div class="mood-row" id="mood-row">
+                <button type="button" class="mood-chip" data-mood="calm">😌 Calm</button>
+                <button type="button" class="mood-chip" data-mood="happy">🙂 Hopeful</button>
+                <button type="button" class="mood-chip active" data-mood="worried">😟 Worried</button>
+                <button type="button" class="mood-chip" data-mood="sad">😢 Sad</button>
+                <button type="button" class="mood-chip" data-mood="stressed">😵 Overwhelmed</button>
+                <button type="button" class="mood-chip" data-mood="scared">😨 Scared</button>
+                <button type="button" class="mood-chip" data-mood="angry">😠 Frustrated</button>
+              </div>
+              <form id="checkin-form">
+                <div class="field">
+                  <label>Intensity (1 = Light, 5 = Very Strong)</label>
+                  <select id="ci-intensity">
+                    <option value="1">1 — Very Mild</option>
+                    <option value="2">2 — Mild</option>
+                    <option value="3" selected>3 — Moderate</option>
+                    <option value="4">4 — Strong</option>
+                    <option value="5">5 — Overwhelming</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Share in your own words (encrypted at rest)</label>
+                  <textarea id="ci-text" rows="4" placeholder="e.g., I missed 3 days of school because of arguing at home and I am worried about my math exam..." required></textarea>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary" id="ci-btn">✨ Check In & Get Support</button>
+                  <button type="button" class="btn btn-secondary" id="voice-in-btn">🎙️ Speak (Voice Input)</button>
+                </div>
+                <div id="ci-err" class="banner banner-danger" style="display:none; margin-top:10px;"></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Personalized AI Support & Mood Trend</h2>
+              <div id="ci-response" style="margin-bottom:14px;">
+                <p style="color:var(--muted); font-size:0.9rem;">Complete a check-in on the left to receive gentle support, coping activities, and 5-minute study recovery picks.</p>
+              </div>
+              <div class="chart-box"><canvas id="mood-chart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Encrypted Private Journal -->
+        <div id="tab-journal" class="tab-panel">
+          <div class="two-col">
+            <div class="card">
+              <h2 class="card-title">🔒 Write an Encrypted Private Entry</h2>
+              <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">Encrypted using Fernet AES before saving to SQLite. Only your logged-in account can read or delete it.</p>
+              <form id="journal-form">
+                <div class="field"><label>Title</label><input type="text" id="j-title" placeholder="e.g., Thoughts after school" required /></div>
+                <div class="field">
+                  <label>Mood Tag</label>
+                  <select id="j-mood">
+                    <option value="hopeful">Hopeful</option><option value="calm">Calm</option>
+                    <option value="worried">Worried</option><option value="sad">Sad</option><option value="proud">Proud</option>
+                  </select>
+                </div>
+                <div class="field"><label>Private Note</label><textarea id="j-body" rows="5" placeholder="Write freely in your private space..." required></textarea></div>
+                <button type="submit" class="btn btn-primary">🔐 Encrypt & Save Entry</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2 class="card-title">Your Decrypted Private Entries</h2>
+              <div id="journal-list">Loading...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Coping Toolkit -->
+        <div id="tab-coping" class="tab-panel">
+          <div class="two-col">
+            <div class="card" style="text-align:center;">
+              <h2 class="card-title">🌬️ Interactive 4-4-4-4 Calm Breathing</h2>
+              <p style="font-size:0.86rem; color:var(--muted);">Follow the circle to slow your breathing and calm anxious feelings.</p>
+              <div class="breath-circle" id="breath-circle">Ready</div>
+              <div class="btn-row" style="justify-content:center;">
+                <button class="btn btn-primary" id="start-breath-btn">▶ Start Breathing Guide</button>
+                <button class="btn btn-secondary" id="stop-breath-btn">Stop</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2 class="card-title">🌿 Guided Coping Activities</h2>
+              <div id="coping-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Study Recovery Hub -->
+        <div id="tab-study" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">📚 Bite-Sized Study Recovery Micro-Lessons (5 Mins Each)</h2>
+              <span class="banner banner-ok" style="margin:0; padding:6px 12px;" id="study-progress-badge">0 / 6 Completed</span>
+            </div>
+            <div id="study-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Discreet Silent Help & Helplines -->
+        <div id="tab-help" class="tab-panel">
+          <div class="card">
+            <h2 class="card-title">📞 Official 24x7 Indian Child & Mental Health Helplines</h2>
+            <div class="helpline-grid" id="helpline-grid"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">🆘 Send a Discreet Silent Help Request</h2>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">Your message is encrypted at rest and routed only to an authorized school counselor.</p>
+            <form id="help-form">
+              <div class="two-col">
+                <div class="field">
+                  <label>Urgency Level</label>
+                  <select id="h-urgency">
+                    <option value="NORMAL">Normal — Need someone to talk to</option>
+                    <option value="HIGH" selected>High — Difficult situation at home</option>
+                    <option value="CRITICAL">Critical — Feeling unsafe right now</option>
+                  </select>
+                </div>
+                <div class="field"><label>Preferred Safe Contact / Place</label><input type="text" id="h-contact" value="School Counselor Room" /></div>
+              </div>
+              <div class="field"><label>What would you like the counselor to know?</label><textarea id="h-msg" rows="3" placeholder="Share briefly how we can help you safely..." required></textarea></div>
+              <button type="submit" class="btn btn-danger">🆘 Send Encrypted Silent Help Request</button>
+              <div id="help-status" class="banner banner-ok" style="display:none; margin-top:10px;"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 6: Counselor Queue (Role-Restricted) -->
+        <div id="tab-counselor" class="tab-panel">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">🩺 Authorized Counselor Support Queue</h2>
+              <button class="btn btn-secondary btn-sm" id="refresh-alerts-btn">Refresh Queue</button>
+            </div>
+            <div id="counselor-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
